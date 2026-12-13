@@ -269,10 +269,7 @@ export function LandingPage({ onLaunchDemo, onOpenAuth }: LandingPageProps) {
               {[
                 ['Prune LLM Gateway', 'OpenAI-compatible routing, PII shielding, caching & signed receipts'],
                 ['Graphify', 'Vendor-to-category dependency map rendered from live org records'],
-                ['Adaption', 'Modular adapter contract for external supplier risk intelligence'],
                 ['ArgosX', 'Security verification hook ready for live API credentials'],
-                ['Teamski', 'Webhook integration point for team approval alerts'],
-                ['Gnani.ai', 'Voice procurement query adapter with browser dictation fallback'],
               ].map(([name, desc]) => (
                 <div key={name} className="py-4 flex items-center justify-between gap-4">
                   <div className="flex items-start gap-3">

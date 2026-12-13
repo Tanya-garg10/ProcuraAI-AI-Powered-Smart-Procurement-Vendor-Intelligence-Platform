@@ -104,19 +104,6 @@ function buildSeedIntegrations(): IntegrationSetting[] {
       lastCheckedAt: now,
     },
     {
-      id: 'adaption',
-      name: 'Adaption',
-      category: 'Vendor Intelligence Adapter',
-      description:
-        'Modular adapter slot for external supplier benchmarking, ESG screening, and automated risk intelligence enrichment.',
-      status: 'Adapter Ready — Requires Credentials',
-      enabled: false,
-      requiresEnvVars: ['ADAPTION_API_KEY', 'ADAPTION_ENDPOINT'],
-      docsNote:
-        'No live Adaption credentials configured. Interface contract defined in /server/ai.ts; verify API schema before enabling.',
-      lastCheckedAt: now,
-    },
-    {
       id: 'argosx',
       name: 'ArgosX',
       category: 'Procurement Security Adapter',
@@ -140,32 +127,6 @@ function buildSeedIntegrations(): IntegrationSetting[] {
       requiresEnvVars: ['GRAPHIFY_API_KEY'],
       docsNote:
         'Local dependency view operates on real vendor/contract records. External Graphify API sync requires verified API access.',
-      lastCheckedAt: now,
-    },
-    {
-      id: 'teamski',
-      name: 'Teamski',
-      category: 'Team Collaboration',
-      description:
-        'Webhook notification adapter to dispatch purchase request submissions and approval escalations to team channels.',
-      status: 'Adapter Ready — Requires Credentials',
-      enabled: false,
-      requiresEnvVars: ['TEAMSKI_WEBHOOK_URL'],
-      docsNote:
-        'In-app approval timeline is active. Configure a verified Teamski webhook URL to mirror approval events externally.',
-      lastCheckedAt: now,
-    },
-    {
-      id: 'gnani',
-      name: 'Gnani.ai',
-      category: 'Voice Procurement Queries',
-      description:
-        'Voice input adapter ready for Gnani.ai ASR credentials. Browser microphone dictation fallback works where supported.',
-      status: 'Adapter Ready — Requires Credentials',
-      enabled: false,
-      requiresEnvVars: ['GNANI_API_KEY', 'GNANI_TOKEN'],
-      docsNote:
-        'Server speech adapter scaffolded. Verify Gnani.ai speech endpoint access before enabling live audio routing.',
       lastCheckedAt: now,
     },
   ];

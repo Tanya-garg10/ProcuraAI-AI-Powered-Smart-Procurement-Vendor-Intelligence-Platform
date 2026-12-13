@@ -302,7 +302,7 @@ export interface PruneReceipt {
 }
 
 export interface IntegrationSetting {
-  id: 'prune' | 'adaption' | 'argosx' | 'graphify' | 'teamski' | 'gnani';
+  id: 'prune' | 'argosx' | 'graphify';
   name: string;
   category: string;
   description: string;

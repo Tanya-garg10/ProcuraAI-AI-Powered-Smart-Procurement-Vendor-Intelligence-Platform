@@ -110,7 +110,7 @@ export function AssistantView({ snapshot, onSnapshotUpdate }: AssistantViewProps
           id: `v_${Date.now()}`,
           role: 'assistant',
           content:
-            'Browser speech recognition is unavailable here. For live voice procurement queries, configure the Gnani.ai server adapter in Settings & Integrations.',
+            'Browser speech recognition is unavailable in this browser. Please type your query instead.',
           error: true,
         },
       ]);
@@ -189,13 +189,12 @@ export function AssistantView({ snapshot, onSnapshotUpdate }: AssistantViewProps
               className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
             >
               <div
-                className={`max-w-[85%] rounded-xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
-                  msg.role === 'user'
-                    ? 'bg-[#0F2342] text-white'
-                    : msg.error
-                      ? 'bg-red-50 text-red-900 border border-red-200'
-                      : 'bg-[#F8F7F4] text-[#0F172A] border border-[#E5E3DC]'
-                }`}
+                className={`max-w-[85%] rounded-xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${msg.role === 'user'
+                  ? 'bg-[#0F2342] text-white'
+                  : msg.error
+                    ? 'bg-red-50 text-red-900 border border-red-200'
+                    : 'bg-[#F8F7F4] text-[#0F172A] border border-[#E5E3DC]'
+                  }`}
               >
                 {msg.content}
               </div>
@@ -225,12 +224,11 @@ export function AssistantView({ snapshot, onSnapshotUpdate }: AssistantViewProps
           <button
             type="button"
             onClick={handleVoiceToggle}
-            title="Voice input (Browser speech fallback for Gnani.ai adapter)"
-            className={`p-2.5 rounded-lg border transition-colors cursor-pointer shrink-0 ${
-              listening
-                ? 'border-red-400 bg-red-50 text-red-700'
-                : 'border-[#CBD5E1] bg-white text-[#475569] hover:border-[#0F2342]'
-            }`}
+            title="Voice input (browser speech recognition)"
+            className={`p-2.5 rounded-lg border transition-colors cursor-pointer shrink-0 ${listening
+              ? 'border-red-400 bg-red-50 text-red-700'
+              : 'border-[#CBD5E1] bg-white text-[#475569] hover:border-[#0F2342]'
+              }`}
           >
             {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
           </button>
