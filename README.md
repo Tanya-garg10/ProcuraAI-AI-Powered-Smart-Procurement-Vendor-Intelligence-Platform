@@ -49,7 +49,9 @@ Open http://localhost:3000.
 |---|---|---|
 | `GEMINI_API_KEY` | Yes, for AI features | Gemini API key. Get one at https://aistudio.google.com/apikey |
 | `SESSION_SECRET` | Recommended | Secret used to sign session tokens and receipts |
+| `GEMINI_MODEL` | No | Gemini model name (default `gemini-flash-latest`) |
 | `PRUNE_API_KEY` | No | Turns on the live Prune gateway |
+| `PRUNE_MODEL` | No | Model name sent to Prune (defaults to `GEMINI_MODEL`) |
 | `PRUNE_BASE_URL` | No | Prune base URL (default `https://api.prune.ai/v1`) |
 
 Never commit your `.env` file. It is already in `.gitignore`.

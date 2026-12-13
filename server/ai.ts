@@ -11,7 +11,7 @@ import type {
 import { generateId } from './store.ts';
 
 const RECEIPT_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-const MODEL_NAME = 'gemini-4-hydrogen';
+const MODEL_NAME = process.env.GEMINI_MODEL?.trim() || 'gemini-flash-latest';
 
 interface CacheEntry {
   value: string;
@@ -186,9 +186,9 @@ export async function runThroughGateway(opts: GatewayCallOptions): Promise<Gatew
         systemInstruction: cleanSystem,
         ...(opts.jsonSchema
           ? {
-              responseMimeType: 'application/json',
-              responseSchema: opts.jsonSchema,
-            }
+            responseMimeType: 'application/json',
+            responseSchema: opts.jsonSchema,
+          }
           : {}),
       },
     });
@@ -502,22 +502,22 @@ ${JSON.stringify(vendorDigest)}
 
 Evaluated Purchase Requests:
 ${JSON.stringify(
-  contextSummary.rankedByPR.map((item) => ({
-    prCode: item.prCode,
-    prTitle: item.prTitle,
-    rankings: item.topRanked.map((r) => ({
-      rank: r.rank,
-      vendor: r.vendorName,
-      totalScore: r.breakdown.totalScore,
-      totalValue: r.totalValue,
-      deliveryDays: r.deliveryDays,
-      warrantyMonths: r.warrantyMonths,
-      riskLevel: r.riskLevel,
-      savingsVsHighest: r.savingsVsHighest,
-      highlights: r.highlights,
-    })),
-  }))
-)}
+      contextSummary.rankedByPR.map((item) => ({
+        prCode: item.prCode,
+        prTitle: item.prTitle,
+        rankings: item.topRanked.map((r) => ({
+          rank: r.rank,
+          vendor: r.vendorName,
+          totalScore: r.breakdown.totalScore,
+          totalValue: r.totalValue,
+          deliveryDays: r.deliveryDays,
+          warrantyMonths: r.warrantyMonths,
+          riskLevel: r.riskLevel,
+          savingsVsHighest: r.savingsVsHighest,
+          highlights: r.highlights,
+        })),
+      }))
+    )}
 
 Expiring Contracts:
 ${JSON.stringify(contextSummary.expiringContracts)}
