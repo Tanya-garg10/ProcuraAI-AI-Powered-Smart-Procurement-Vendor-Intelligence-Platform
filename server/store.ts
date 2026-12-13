@@ -126,7 +126,8 @@ function buildSeedIntegrations(): IntegrationSetting[] {
       enabled: true,
       requiresEnvVars: [],
       docsNote:
-        'The vendor map uses real vendor and contract records and needs no API key. Run Graphify on the repo separately: https://docs.graphify.com.',      lastCheckedAt: now,
+        'The vendor map uses real vendor and contract records and needs no API key. Run Graphify on the repo separately: https://docs.graphify.com.',
+      lastCheckedAt: now,
     },
   ];
 }
