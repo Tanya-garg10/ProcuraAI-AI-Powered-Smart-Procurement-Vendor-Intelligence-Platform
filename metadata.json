@@ -1,0 +1,6 @@
+{
+  "name": "ProcuraAI",
+  "description": "AI-Powered Smart Procurement & Vendor Intelligence Platform — Smarter Vendor Decisions. Transparent Procurement. Zero Guesswork.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
