@@ -139,39 +139,54 @@ export async function runThroughGateway(opts: GatewayCallOptions): Promise<Gatew
   let modelUsed = MODEL_NAME;
 
   // 1. Live Prune LLM Gateway (OpenAI-compatible endpoint) if PRUNE_API_KEY is configured
-  if (caps.pruneConfigured) {
-    const baseUrl = (process.env.PRUNE_BASE_URL || 'https://api.prune.ai/v1').replace(/\/+$/, '');
-    endpoint = `${baseUrl}/chat/completions`;
-    provider = 'prune';
+  let usePrune = caps.pruneConfigured;
+  if (usePrune) {
+    try {
+      const baseUrl = (process.env.PRUNE_BASE_URL || 'https://api.prune.ai/v1').replace(/\/+$/, '');
+      endpoint = `${baseUrl}/chat/completions`;
+      provider = 'prune';
 
-    const resp = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.PRUNE_API_KEY!.trim()}`,
-      },
-      body: JSON.stringify({
-        model: process.env.PRUNE_MODEL || MODEL_NAME,
-        messages: [
-          { role: 'system', content: cleanSystem },
-          { role: 'user', content: cleanPrompt },
-        ],
-        ...(opts.jsonSchema ? { response_format: { type: 'json_object' } } : {}),
-      }),
-    });
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${process.env.PRUNE_API_KEY!.trim()}`,
+        },
+        body: JSON.stringify({
+          model: process.env.PRUNE_MODEL || MODEL_NAME,
+          messages: [
+            { role: 'system', content: cleanSystem },
+            { role: 'user', content: cleanPrompt },
+          ],
+          ...(opts.jsonSchema ? { response_format: { type: 'json_object' } } : {}),
+        }),
+      });
 
-    if (!resp.ok) {
-      const errText = await resp.text().catch(() => 'Prune gateway request failed');
-      throw new Error(`Prune Gateway HTTP ${resp.status}: ${errText.slice(0, 200)}`);
+      if (!resp.ok) {
+        const errText = await resp.text().catch(() => 'Prune gateway request failed');
+        throw new Error(`Prune Gateway HTTP ${resp.status}: ${errText.slice(0, 200)}`);
+      }
+
+      const data = (await resp.json()) as {
+        model?: string;
+        choices?: { message?: { content?: string } }[];
+      };
+      outputText = data.choices?.[0]?.message?.content?.trim() || '';
+      if (data.model) modelUsed = data.model;
+      if (!outputText) throw new Error('Prune Gateway returned an empty response.');
+    } catch (err) {
+      // Fall back to direct Gemini when Prune fails and a Gemini key is available.
+      if (!caps.geminiConfigured) throw err;
+      console.warn('Prune gateway failed, falling back to Gemini:', (err as Error).message);
+      usePrune = false;
+      provider = 'gemini';
+      endpoint = 'gemini-server-side';
+      modelUsed = MODEL_NAME;
+      outputText = '';
     }
+  }
 
-    const data = (await resp.json()) as {
-      model?: string;
-      choices?: { message?: { content?: string } }[];
-    };
-    outputText = data.choices?.[0]?.message?.content?.trim() || '';
-    if (data.model) modelUsed = data.model;
-  } else {
+  if (!usePrune) {
     // 2. Direct server-side Gemini API (@google/genai) with local gateway metering & receipts
     const ai = getGeminiClient();
     if (!ai) {
