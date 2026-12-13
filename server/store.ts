@@ -106,14 +106,14 @@ function buildSeedIntegrations(): IntegrationSetting[] {
     {
       id: 'argosx',
       name: 'ArgosX',
-      category: 'Procurement Security Adapter',
+      category: 'External Security Scan',
       description:
-        'Integration hook for supplier document anomaly verification and procurement security policy auditing.',
-      status: 'Adapter Ready — Requires Credentials',
+        'Independent security scanner for the deployed app. Checks public surfaces for leaked API keys, open databases, and missing security headers.',
+      status: 'External Tool (Manual Scan)',
       enabled: false,
-      requiresEnvVars: ['ARGOSX_API_KEY', 'ARGOSX_WORKSPACE_ID'],
+      requiresEnvVars: [],
       docsNote:
-        'No live ArgosX endpoint connected. Do not rely on live scan claims until credentials and webhook verification are wired.',
+        'No API key needed. Deploy the app, then run a free scan on the live URL at https://getargosx.com.',
       lastCheckedAt: now,
     },
     {
@@ -121,13 +121,12 @@ function buildSeedIntegrations(): IntegrationSetting[] {
       name: 'Graphify',
       category: 'Vendor Relationship Graph',
       description:
-        'Interactive supplier-to-category dependency map rendered locally from workspace data, ready for external Graphify sync.',
-      status: 'Active (Demo Metering)',
+        'Interactive supplier-to-category dependency map rendered locally from workspace data. Graphify itself builds a knowledge graph of the code repository for coding agents.',
+      status: 'Active (Local)',
       enabled: true,
-      requiresEnvVars: ['GRAPHIFY_API_KEY'],
+      requiresEnvVars: [],
       docsNote:
-        'Local dependency view operates on real vendor/contract records. External Graphify API sync requires verified API access.',
-      lastCheckedAt: now,
+        'The vendor map uses real vendor and contract records and needs no API key. Run Graphify on the repo separately: https://docs.graphify.com.',      lastCheckedAt: now,
     },
   ];
 }

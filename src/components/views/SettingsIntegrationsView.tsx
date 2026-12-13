@@ -94,9 +94,8 @@ export function SettingsIntegrationsView({
             <button
               key={id}
               onClick={() => setTab(id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                tab === id ? 'bg-white text-[#0F2342] shadow-sm' : 'text-[#64748B]'
-              }`}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${tab === id ? 'bg-white text-[#0F2342] shadow-sm' : 'text-[#64748B]'
+                }`}
             >
               {label}
             </button>
@@ -106,11 +105,10 @@ export function SettingsIntegrationsView({
 
       {feedback && (
         <div
-          className={`p-3 rounded-lg text-sm border ${
-            feedback.type === 'ok'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-              : 'bg-red-50 border-red-200 text-red-900'
-          }`}
+          className={`p-3 rounded-lg text-sm border ${feedback.type === 'ok'
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+            : 'bg-red-50 border-red-200 text-red-900'
+            }`}
         >
           {feedback.text}
         </div>
@@ -132,11 +130,10 @@ export function SettingsIntegrationsView({
                   <button
                     disabled={!isAdmin}
                     onClick={() => handleToggle(item.id, !item.enabled)}
-                    className={`px-3 py-1 text-xs font-semibold rounded-md border transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap ${
-                      item.enabled
-                        ? 'bg-[#0F2342] text-white border-[#0F2342]'
-                        : 'bg-white text-[#475569] border-[#CBD5E1]'
-                    }`}
+                    className={`px-3 py-1 text-xs font-semibold rounded-md border transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap ${item.enabled
+                      ? 'bg-[#0F2342] text-white border-[#0F2342]'
+                      : 'bg-white text-[#475569] border-[#CBD5E1]'
+                      }`}
                   >
                     {item.enabled ? 'Enabled' : 'Disabled'}
                   </button>
@@ -147,20 +144,21 @@ export function SettingsIntegrationsView({
 
               <div className="pt-3 border-t border-[#E5E3DC] space-y-1.5 text-xs">
                 <p
-                  className={`font-semibold ${
-                    item.status === 'Connected (Live)'
-                      ? 'text-emerald-700'
-                      : item.status === 'Active (Demo Metering)'
-                        ? 'text-[#1D4ED8]'
-                        : 'text-amber-700'
-                  }`}
+                  className={`font-semibold ${item.status === 'Connected (Live)'
+                    ? 'text-emerald-700'
+                    : item.status === 'Active (Demo Metering)' || item.status === 'Active (Local)'
+                      ? 'text-[#1D4ED8]'
+                      : 'text-amber-700'
+                    }`}
                 >
                   {item.status}
                 </p>
                 <p className="text-[#64748B]">{item.docsNote}</p>
-                <p className="font-mono text-[11px] text-[#64748B]">
-                  Env vars: {item.requiresEnvVars.join(', ')}
-                </p>
+                {item.requiresEnvVars.length > 0 && (
+                  <p className="font-mono text-[11px] text-[#64748B]">
+                    Env vars: {item.requiresEnvVars.join(', ')}
+                  </p>
+                )}
               </div>
             </article>
           ))}

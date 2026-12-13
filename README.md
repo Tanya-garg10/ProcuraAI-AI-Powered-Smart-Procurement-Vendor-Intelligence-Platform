@@ -21,8 +21,8 @@ ProcuraAI is an AI-powered procurement and vendor intelligence platform, built f
 | Integration | What it does | Status |
 |---|---|---|
 | **Prune LLM Gateway** | OpenAI-compatible routing with PII redaction, semantic caching, spend tracking and signed receipts. | Live when `PRUNE_API_KEY` is set. Otherwise runs on Gemini directly with local PII redaction, caching and metering. |
-| **ArgosX** | Security hook for supplier document anomaly checks and procurement policy auditing. | Adapter only. Needs `ARGOSX_API_KEY` and `ARGOSX_WORKSPACE_ID`, and a verified endpoint, before it does live scans. |
-| **Graphify** | Supplier-to-category dependency map. | Rendered locally from your vendor and contract data. External sync needs `GRAPHIFY_API_KEY`. |
+| **ArgosX** | Independent security scanner for AI-built apps. Checks public surfaces for leaked API keys, open databases and missing security headers. | External tool, no API key. After deploying, run a free scan of the live URL at [getargosx.com](https://getargosx.com). |
+| **Graphify** | Supplier-to-category dependency map in Analytics. | Rendered locally from your vendor and contract data, no API key. The [Graphify](https://docs.graphify.com) tool can also be run on this repo to build a code knowledge graph. |
 
 ## Tech Stack
 
@@ -51,8 +51,6 @@ Open http://localhost:3000.
 | `SESSION_SECRET` | Recommended | Secret used to sign session tokens and receipts |
 | `PRUNE_API_KEY` | No | Turns on the live Prune gateway |
 | `PRUNE_BASE_URL` | No | Prune base URL (default `https://api.prune.ai/v1`) |
-| `ARGOSX_API_KEY`, `ARGOSX_WORKSPACE_ID` | No | ArgosX credentials |
-| `GRAPHIFY_API_KEY` | No | External Graphify sync |
 
 Never commit your `.env` file. It is already in `.gitignore`.
 

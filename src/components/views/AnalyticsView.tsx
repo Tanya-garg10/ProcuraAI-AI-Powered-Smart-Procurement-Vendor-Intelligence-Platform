@@ -86,21 +86,19 @@ export function AnalyticsView({ snapshot }: AnalyticsViewProps) {
         <div className="flex items-center gap-1 p-1 bg-[#F2F1EC] rounded-lg">
           <button
             onClick={() => setSelectedMetric('onTimeDelivery')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-              selectedMetric === 'onTimeDelivery'
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${selectedMetric === 'onTimeDelivery'
                 ? 'bg-white text-[#0F2342] shadow-sm'
                 : 'text-[#64748B]'
-            }`}
+              }`}
           >
             On-Time Delivery %
           </button>
           <button
             onClick={() => setSelectedMetric('qualityScore')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-              selectedMetric === 'qualityScore'
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${selectedMetric === 'qualityScore'
                 ? 'bg-white text-[#0F2342] shadow-sm'
                 : 'text-[#64748B]'
-            }`}
+              }`}
           >
             Quality Score
           </button>
@@ -188,7 +186,7 @@ export function AnalyticsView({ snapshot }: AnalyticsViewProps) {
                 Vendor relationship graph
               </h3>
               <p className="text-xs text-[#64748B] mt-0.5">
-                Graphify module (local preview over live org records · link external API in Settings)
+                Graphify module (local map over live org records)
               </p>
             </div>
           </div>
